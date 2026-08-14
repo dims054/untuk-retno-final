@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Retno, Tujuanku ❤️</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #08090f;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+.music-button {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+
+    background: rgba(255,255,255,.10);
+    backdrop-filter: blur(10px);
+
+    color: white;
+    font-size: 20px;
+
+    cursor: pointer;
+
+    z-index: 9999;
+
+    transition: .3s;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+    background: rgba(255,255,255,.18);
+}
+
+
+/* =========================================================
+   OPENING
+========================================================= */
+
+#opening {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(139, 79, 105, .18),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #07080d,
+            #11101a
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9000;
+
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
+
+#opening.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   OPENING STARS
+========================================================= */
+
+.opening-stars {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+    border-radius: 50%;
+
+    opacity: .5;
+
+    animation:
+        twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: .15;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: .9;
+        transform: scale(1.4);
+    }
+
+}
+
+
+/* =========================================================
+   OPENING CONTENT
+========================================================= */
+
+.opening-content {
+    position: relative;
+    z-index: 5;
+
+    text-align: center;
+
+    width: 90%;
+    max-width: 700px;
+}
+
+.opening-small {
+    font-size: 13px;
+    letter-spacing: 5px;
+
+    color: rgba(255,255,255,.65);
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 2s forwards;
+}
+
+.opening-title {
+    font-family: Georgia, serif;
+
+    font-size: clamp(38px, 8vw, 76px);
+
+    font-weight: normal;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 2s .7s forwards;
+}
+
+.opening-description {
+    color: rgba(255,255,255,.7);
+
+    line-height: 1.9;
+
+    font-size: 16px;
+
+    max-width: 550px;
+
+    margin: auto;
+
+    opacity: 0;
+
+    animation:
+        fadeUp 2s 1.4s forwards;
+}
+
+.open-button {
+    margin-top: 45px;
+
+    padding: 15px 32px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    opacity: 0;
+
+    animation:
+        fadeUp 2s 2.1s forwards;
+
+    transition: .4s;
+}
+
+.open-button:hover {
+    background: rgba(255,255,255,.18);
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+#mainContent {
+    opacity: 0;
+
+    transition:
+        opacity 2s ease;
+}
+
+#mainContent.visible {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+section {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 90px 20px;
+
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+.small-title {
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    color: #d6a8b7;
+
+    margin-bottom: 22px;
+}
+
+h1,
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+h2 {
+    font-size: clamp(34px, 6vw, 55px);
+
+    line-height: 1.2;
+
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: 17px;
+
+    line-height: 2;
+
+    color: rgba(255,255,255,.82);
+}
+
+.divider {
+    width: 60px;
+
+    height: 1px;
+
+    background: #d8a9b7;
+
+    margin: 30px auto;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.main-button {
+    display: inline-block;
+
+    margin-top: 35px;
+
+    padding: 14px 30px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: .4s;
+
+    backdrop-filter: blur(8px);
+}
+
+.main-button:hover {
+    background: rgba(255,255,255,.18);
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* =========================================================
+   LETTER
+========================================================= */
+
+#letter {
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(152,78,105,.2),
+            transparent 45%
+        ),
+        #101019;
+}
+
+.letter-paper {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.08),
+            rgba(255,255,255,.025)
+        );
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    border-radius: 25px;
+
+    padding: 45px;
+
+    text-align: left;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.3);
+
+    backdrop-filter: blur(12px);
+}
+
+.letter-paper p {
+    margin-bottom: 22px;
+}
+
+.signature {
+    text-align: right;
+
+    color: #d8a9b7 !important;
+
+    font-style: italic;
+}
+
+
+/* =========================================================
+   WHY
+========================================================= */
+
+#why {
+    background:
+        radial-gradient(
+            circle at bottom right,
+            rgba(151,80,106,.16),
+            transparent 40%
+        ),
+        #090a10;
+}
+
+.reason-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-top: 40px;
+}
+
+.reason {
+    padding: 30px 20px;
+
+    border-radius: 20px;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.04);
+
+    transition: .4s;
+}
+
+.reason:hover {
+    transform:
+        translateY(-8px);
+
+    background:
+        rgba(255,255,255,.07);
+}
+
+.reason-icon {
+    font-size: 35px;
+
+    margin-bottom: 18px;
+}
+
+.reason h3 {
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    margin-bottom: 12px;
+}
+
+.reason p {
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   PHOTO
+========================================================= */
+
+#photo {
+    background:
+        linear-gradient(
+            180deg,
+            #101019,
+            #0b0c12
+        );
+}
+
+.photo-frame {
+    max-width: 650px;
+
+    margin: 35px auto;
+
+    padding: 12px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    border:
+        1px solid rgba(255,255,255,.15);
+
+    border-radius: 20px;
+
+    transform:
+        rotate(-1deg);
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.4);
+}
+
+.photo-frame img {
+    width: 100%;
+
+    display: block;
+
+    border-radius: 12px;
+
+    min-height: 300px;
+
+    object-fit: cover;
+
+    background:
+        linear-gradient(
+            135deg,
+            #29212a,
+            #15141b
+        );
+}
+
+.photo-caption {
+    margin-top: 25px;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    color: #d7aab8;
+}
+
+
+/* =========================================================
+   SAD
+========================================================= */
+
+#sad {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(95,80,120,.12),
+            transparent 45%
+        ),
+        #080910;
+}
+
+.sad-card {
+    max-width: 760px;
+
+    margin: auto;
+
+    padding: 45px;
+
+    background:
+        rgba(255,255,255,.035);
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    border-radius: 25px;
+}
+
+.sad-card p {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   SECRET
+========================================================= */
+
+#secret {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(137,72,101,.25),
+            transparent 50%
+        ),
+        #0b0b12;
+}
+
+.secret-box {
+    max-width: 700px;
+
+    margin: auto;
+
+    padding: 45px 25px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    background:
+        rgba(255,255,255,.04);
+
+    backdrop-filter: blur(10px);
+}
+
+.secret-message {
+    max-height: 0;
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transition:
+        max-height 1.5s ease,
+        opacity 1s ease,
+        margin 1s ease;
+}
+
+.secret-message.open {
+    max-height: 1000px;
+
+    opacity: 1;
+
+    margin-top: 30px;
+}
+
+.lock {
+    font-size: 55px;
+
+    margin-bottom: 20px;
+
+    transition: .5s;
+}
+
+.secret-box.opened .lock {
+    transform:
+        rotate(10deg)
+        scale(1.1);
+}
+
+
+/* =========================================================
+   DESTINATION
+========================================================= */
+
+#destination {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(160,78,107,.23),
+            transparent 45%
+        ),
+        #0b0a10;
+}
+
+.destination-heart {
+    font-size: 65px;
+
+    margin-bottom: 25px;
+
+    animation:
+        heartbeat 2s infinite;
+}
+
+.destination-main {
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 6vw, 50px);
+
+    line-height: 1.5;
+
+    color: #e7bbc8;
+
+    margin: 35px auto;
+
+    max-width: 750px;
+}
+
+.destination-text {
+    max-width: 720px;
+
+    margin: auto;
+}
+
+.destination-text p {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   NIGHT
+========================================================= */
+
+#night {
+    background:
+        linear-gradient(
+            180deg,
+            #03040a,
+            #0a0c18
+        );
+}
+
+.moon {
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #fff,
+            #d8d8e8
+        );
+
+    box-shadow:
+        0 0 60px rgba(255,255,255,.25);
+
+    margin: 0 auto 40px;
+}
+
+.night-message {
+    max-width: 700px;
+
+    margin: auto;
+}
+
+.night-message p {
+    margin-bottom: 20px;
+}
+
+.night-star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .5;
+
+    animation:
+        nightTwinkle 3s infinite alternate;
+}
+
+@keyframes nightTwinkle {
+
+    from {
+        opacity: .1;
+    }
+
+    to {
+        opacity: .9;
+    }
+
+}
+
+
+/* =========================================================
+   FINAL SECTION
+========================================================= */
+
+#final {
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(151,71,101,.3),
+            transparent 45%
+        ),
+        #07070d;
+
+    text-align: center;
+
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+
+/* Semua bagian ending awalnya tersembunyi */
+
+.final-intro,
+.final-line,
+.final-heart,
+.final-destination,
+.final-name {
+    opacity: 0;
+
+    visibility: hidden;
+}
+
+
+/* Intro */
+
+.final-intro {
+    transition:
+        opacity 1.8s ease;
+}
+
+.final-intro.show {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* Lines */
+
+.final-line {
+    font-family: Georgia, serif;
+
+    font-size: clamp(24px, 5vw, 42px);
+
+    line-height: 1.6;
+
+    color: #e9c2cc;
+
+    margin: 35px auto;
+
+    max-width: 800px;
+
+    transform:
+        translateY(30px);
+
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease;
+}
+
+.final-line.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0);
+}
+
+
+/* Heart */
+
+.final-heart {
+    font-size: 85px;
+
+    margin: 40px 0;
+
+    transform:
+        scale(.2);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.final-heart.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        scale(1);
+
+    animation:
+        finalHeartbeat 1.8s infinite;
+}
+
+@keyframes finalHeartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.15);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* TUJUANKU */
+
+.final-destination {
+    font-family: Georgia, serif;
+
+    font-size: clamp(45px, 12vw, 110px);
+
+    letter-spacing: 10px;
+
+    color: white;
+
+    text-shadow:
+        0 0 30px rgba(231,187,200,.4),
+        0 0 70px rgba(231,187,200,.15);
+
+    transform:
+        scale(.65);
+
+    transition:
+        opacity 2.5s ease,
+        transform 2.5s cubic-bezier(.2,.8,.2,1);
+
+    margin: 35px 0;
+}
+
+.final-destination.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        scale(1);
+}
+
+
+/* Final name */
+
+.final-name {
+    margin-top: 55px;
+
+    font-size: 21px;
+
+    line-height: 2;
+
+    color: #e5bbc6;
+
+    transform:
+        translateY(25px);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+}
+
+.final-name.show {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   PETALS
+========================================================= */
+
+.petals {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    z-index: 9998;
+}
+
+.petal {
+    position: absolute;
+
+    top: -50px;
+
+    width: 12px;
+    height: 18px;
+
+    border-radius:
+        80% 20% 80% 20%;
+
+    background:
+        #e9aebb;
+
+    opacity: .8;
+
+    animation:
+        fallingPetal linear forwards;
+}
+
+@keyframes fallingPetal {
+
+    0% {
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            translateX(100px)
+            rotate(720deg);
+    }
+
+}
+
+
+/* =========================================================
+   HEARTS
+========================================================= */
+
+.floating-hearts {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 9997;
+
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+
+    bottom: -30px;
+
+    font-size: 20px;
+
+    animation:
+        floatingHeart 7s linear forwards;
+
+    opacity: .7;
+}
+
+@keyframes floatingHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            scale(.6);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .7;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            scale(1.2);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   REVEAL
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   GENERAL ANIMATION
+========================================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    section {
+        padding:
+            80px
+            18px;
+    }
+
+    p {
+        font-size: 16px;
+
+        line-height: 1.85;
+    }
+
+    .letter-paper,
+    .sad-card,
+    .secret-box {
+        padding:
+            30px
+            20px;
+    }
+
+    .reason-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .music-button {
+        right: 15px;
+
+        top: 15px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .final-destination {
+        letter-spacing: 5px;
+    }
+
+    .final-line {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     OPENING
+===================================================== -->
+
+<div id="opening">
+
+    <div class="opening-stars">
+
+        <div class="star" style="left:8%;top:15%;"></div>
+        <div class="star" style="left:18%;top:35%;"></div>
+        <div class="star" style="left:29%;top:12%;"></div>
+        <div class="star" style="left:42%;top:28%;"></div>
+        <div class="star" style="left:55%;top:10%;"></div>
+        <div class="star" style="left:68%;top:32%;"></div>
+        <div class="star" style="left:78%;top:17%;"></div>
+        <div class="star" style="left:90%;top:40%;"></div>
+
+        <div class="star" style="left:14%;top:72%;"></div>
+        <div class="star" style="left:35%;top:82%;"></div>
+        <div class="star" style="left:61%;top:70%;"></div>
+        <div class="star" style="left:87%;top:78%;"></div>
+
+    </div>
+
+
+    <div class="opening-content">
+
+        <div class="opening-small">
+            UNTUK SESEORANG
+        </div>
+
+        <h1 class="opening-title">
+
+            Yang sangat<br>
+            berarti bagiku.
+
+        </h1>
+
+
+        <p class="opening-description">
+
+            Ada sesuatu yang sengaja aku buat untukmu.
+
+            <br>
+
+            Bukan karena aku pandai merangkai kata,
+
+            tetapi karena ada beberapa perasaan
+            yang ingin kusampaikan dengan cara
+            yang berbeda.
+
+        </p>
+
+
+        <button
+            class="open-button"
+            onclick="openLetter()">
+
+            💌 &nbsp; Buka Surat
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     MUSIC
+===================================================== -->
+
+<audio
+    id="music"
+    preload="auto"
+    playsinline
+    loop>
+
+    <source
+        src="./prayer-for-her.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<button
+    class="music-button"
+    onclick="toggleMusic()"
+    id="musicButton">
+
+    ♫
+
+</button>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main id="mainContent">
+
+
+<!-- =====================================================
+     LETTER
+===================================================== -->
+
+<section id="letter">
+
+    <div class="container reveal">
+
+        <div class="small-title">
+            Untukmu
+        </div>
+
+        <h2>
+            Hai, Retno ❤️
+        </h2>
+
+        <div class="divider"></div>
+
+
+        <div class="letter-paper">
+
+            <p>
+                Aku sebenarnya tidak tahu harus memulai
+                dari mana. Ada begitu banyak hal yang
+                ingin aku sampaikan kepadamu, tetapi
+                terkadang kata-kata terasa terlalu sederhana
+                untuk menjelaskan apa yang sebenarnya
+                ada di dalam hati.
+            </p>
+
+            <p>
+                Jadi, kalau ada kalimat di sini yang
+                terdengar sederhana, jangan menganggap
+                perasaanku juga sederhana.
+            </p>
+
+            <p>
+                Karena di balik setiap kata yang kamu baca,
+                ada seseorang yang benar-benar bersyukur
+                karena pernah dipertemukan denganmu.
+            </p>
+
+            <p>
+                Retno, mungkin kamu tidak selalu menyadari
+                betapa berartinya dirimu untukku.
+            </p>
+
+            <p>
+                Hal-hal kecil yang kamu lakukan,
+                percakapan sederhana yang kita punya,
+                bahkan hal-hal yang mungkin menurutmu
+                biasa saja, terkadang bisa tinggal cukup
+                lama di pikiranku.
+            </p>
+
+            <p>
+                Dan kalau suatu hari aku lupa mengatakannya
+                secara langsung, biarkan halaman kecil ini
+                mengingatkanku:
+            </p>
+
+            <p style="text-align:center;">
+
+                <strong>
+                    Aku sayang kamu. ❤️
+                </strong>
+
+            </p>
+
+            <p class="signature">
+
+                — Dari seseorang yang
+                bersyukur memilikimu.
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="#why"
+            class="main-button">
+
+            Lanjut ❤️
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     WHY RETNO
+===================================================== -->
+
+<section id="why">
+
+    <div class="container reveal">
+
+        <div class="small-title">
+            Kalau kamu bertanya...
+        </div>
+
+        <h2>
+            "Kenapa aku?"
+        </h2>
+
+        <p>
+            Mungkin aku tidak punya satu jawaban
+            yang cukup untuk menjelaskan semuanya.
+        </p>
+
+        <p>
+            Tapi ada beberapa hal yang membuatku
+            selalu merasa beruntung karena mengenalmu.
+        </p>
+
+
+        <div class="reason-grid">
+
+
+            <div class="reason">
+
+                <div class="reason-icon">
+                    🌷
+                </div>
+
+                <h3>
+                    Karena dirimu
+                </h3>
+
+                <p>
+                    Aku menyukaimu bukan karena kamu
+                    harus menjadi seseorang yang sempurna.
+                    Aku menyukaimu karena kamu adalah
+                    Retno, dengan segala sisi yang
+                    membuatmu menjadi dirimu sendiri.
+                </p>
+
+            </div>
+
+
+            <div class="reason">
+
+                <div class="reason-icon">
+                    🤍
+                </div>
+
+                <h3>
+                    Karena kenyamanan
+                </h3>
+
+                <p>
+                    Ada rasa nyaman yang sulit dijelaskan
+                    ketika berbicara denganmu.
+                    Seperti menemukan tempat untuk
+                    bercerita tanpa harus berpura-pura
+                    menjadi orang lain.
+                </p>
+
+            </div>
+
+
+            <div class="reason">
+
+                <div class="reason-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    Karena kamu
+                </h3>
+
+                <p>
+                    Dari sekian banyak hal yang bisa
+                    aku temukan dalam hidup,
+                    aku bersyukur salah satunya adalah
+                    menemukan kamu.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <a
+            href="#photo"
+            class="main-button">
+
+            Ada satu hal lagi ❤️
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PHOTO
+===================================================== -->
+
+<section id="photo">
+
+    <div class="container reveal">
+
+        <div class="small-title">
+            Tentang kita
+        </div>
+
+        <h2>
+            Setiap foto punya cerita.
+        </h2>
+
+        <p>
+            Dan mungkin suatu hari nanti,
+            ketika kita melihat kembali semuanya,
+            kita akan tersenyum karena pernah
+            melewati banyak hal bersama.
+        </p>
+
+
+        <div class="photo-frame">
+
+            <img
+                src="foto/foto1.jpg"
+                alt="Foto Retno dan Dimas">
+
+        </div>
+
+
+        <div class="photo-caption">
+
+            "Salah satu bagian kecil dari cerita kita."
+
+        </div>
+
+
+        <a
+            href="#sad"
+            class="main-button">
+
+            Lanjut ❤️
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SAD MESSAGE
+===================================================== -->
+
+<section id="sad">
+
+    <div class="container reveal">
+
+        <div class="small-title">
+            Kalau suatu hari...
+        </div>
+
+        <h2>
+            Kamu sedang sedih 🤍
+        </h2>
+
+
+        <div class="sad-card">
+
+            <p>
+                Kalau suatu hari kamu sedang lelah,
+                sedang sedih, atau merasa semuanya
+                terlalu berat, jangan merasa bahwa
+                kamu harus selalu terlihat kuat di depanku.
+            </p>
+
+            <p>
+                Kamu boleh istirahat.
+                Kamu boleh menangis.
+                Kamu boleh bercerita.
+                Kamu juga boleh diam kalau memang
+                belum ingin mengatakan apa-apa.
+            </p>
+
+            <p>
+                Aku mungkin tidak selalu tahu
+                bagaimana cara menyelesaikan masalahmu.
+            </p>
+
+            <p>
+                Tapi kalau kamu membutuhkan seseorang
+                untuk menemani melewati semuanya,
+                aku ingin menjadi orang itu.
+            </p>
+
+            <p>
+                Karena mencintai seseorang bukan hanya
+                tentang berada di sampingnya ketika
+                semuanya terasa indah.
+            </p>
+
+            <p>
+                Tetapi juga tentang tetap ingin berada
+                di sana ketika hari sedang tidak baik-baik saja.
+            </p>
+
+            <p>
+                Jadi kalau suatu hari kamu merasa dunia
+                terlalu berat, ingat satu hal:
+            </p>
+
+            <p style="text-align:center;">
+
+                <strong>
+                    Kamu tidak harus menghadapinya sendirian. ❤️
+                </strong>
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="#secret"
+            class="main-button">
+
+            Ada pesan rahasia 💌
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SECRET MESSAGE
+===================================================== -->
+
+<section id="secret">
+
+    <div class="container reveal">
+
+        <div class="small-title">
+            Jangan buka kalau belum siap...
+        </div>
+
+        <h2>
+            Ada sesuatu yang belum aku katakan.
+        </h2>
+
+
+        <div
+            class="secret-box"
+            id="secretBox">
+
+            <div
+                class="lock"
+                id="lock">
+
+                🔐
+
+            </div>
+
+
+            <p>
+                Mungkin ini cuma halaman kecil,
+                tetapi ada satu pesan yang sengaja
+                aku sembunyikan di sini.
+            </p>
+
+
+            <button
+                class="main-button"
+                onclick="openSecret()"
+                id="secretButton">
+
+                Buka Pesan Rahasia ❤️
+
+            </button>
+
+
+            <div
+                class="secret-message"
+                id="secretMessage">
+
+                <div class="divider"></div>
+
+                <p>
+                    Kalau kamu sudah sampai di sini,
+                    berarti kamu benar-benar membaca
+                    semuanya sampai sejauh ini.
+                </p>
+
+                <p>
+                    Dan ada satu hal yang ingin aku
+                    katakan tanpa banyak kata.
+                </p>
+
+                <p>
+                    Aku mungkin tidak selalu pandai
+                    menunjukkan perasaanku.
+                </p>
+
+                <p>
+                    Tetapi setiap kali aku membayangkan
+                    seseorang yang ingin aku temui
+                    di penghujung hari,
+                    seseorang yang ingin aku ceritakan
+                    tentang hari-hariku,
+                    seseorang yang ingin aku jaga
+                    sebisaku...
+                </p>
+
+                <p>
+                    entah kenapa,
+                    nama kamu selalu punya tempatnya
+                    sendiri di pikiranku.
+                </p>
+
+                <p style="text-align:center;">
+
+                    <strong>
+                        Retno. ❤️
+                    </strong>
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="#destination"
+            class="main-button">
+
+            Masih ada satu hal lagi...
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     DESTINATION
+===================================================== -->
+
+<section id="destination">
+
+    <div class="container reveal">
+
+        <div class="destination-heart">
+            ❤️
+        </div>
+
+
+        <div class="small-title">
+            Yang paling ingin kusampaikan
+        </div>
+
+
+        <h2>
+            Kamu bukan sekadar pilihan.
+        </h2>
+
+
+        <div class="divider"></div>
+
+
+        <div class="destination-text">
+
+            <p>
+                Aku tahu kata "pilihan" mungkin terdengar
+                seperti masih ada banyak kemungkinan lain.
+            </p>
+
+            <p>
+                Seolah-olah seseorang bisa memilih
+                seseorang hari ini lalu memilih orang
+                lain esok hari.
+            </p>
+
+            <p>
+                Tapi perasaanku kepadamu tidak seperti itu.
+            </p>
+
+
+            <div class="destination-main">
+
+                Kamu adalah tujuanku. ❤️
+
+            </div>
+
+
+            <p>
+                Bukan karena tidak ada orang lain
+                di dunia ini.
+            </p>
+
+            <p>
+                Tetapi karena dari sekian banyak arah
+                yang mungkin bisa aku ambil,
+                hatiku tahu ke mana ia ingin berjalan.
+            </p>
+
+            <p>
+                Dan arah itu adalah kamu.
+            </p>
+
+            <p>
+                Aku tidak ingin sekadar menemukanmu.
+                Aku ingin terus berjalan bersamamu,
+                selama kamu masih mau berjalan bersamaku.
+            </p>
+
+            <p>
+                Kalau nanti perjalanan kita panjang,
+                aku ingin mengenal lebih banyak tentangmu.
+            </p>
+
+            <p>
+                Kalau ada jalan yang sulit,
+                aku ingin kita melewatinya bersama.
+            </p>
+
+            <p>
+                Karena bagiku, memiliki tujuan bukan
+                berarti perjalanan akan selalu mudah.
+            </p>
+
+            <p>
+                Tetapi aku tahu untuk siapa aku ingin
+                terus berjalan.
+            </p>
+
+
+            <div class="destination-main">
+
+                Dan untukku,<br>
+                tujuan itu adalah kamu, Retno.
+
+            </div>
+
+        </div>
+
+
+        <a
+            href="#night"
+            class="main-button">
+
+            Lanjut ke pesan terakhir ❤️
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NIGHT SKY
+===================================================== -->
+
+<section id="night">
+
+
+    <div
+        class="night-star"
+        style="left:8%;top:20%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:20%;top:35%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:35%;top:15%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:50%;top:28%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:65%;top:12%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:78%;top:35%;">
+    </div>
+
+    <div
+        class="night-star"
+        style="left:90%;top:20%;">
+    </div>
+
+
+    <div class="container reveal">
+
+        <div class="moon"></div>
+
+
+        <div class="small-title">
+            Sebelum semuanya selesai...
+        </div>
+
+
+        <h2>
+            Lihatlah sebentar ke atas.
+        </h2>
+
+
+        <div class="night-message">
+
+            <p>
+                Kalau suatu malam nanti kamu melihat
+                langit dan menemukan bulan yang sama
+                seperti yang kulihat,
+            </p>
+
+            <p>
+                mungkin kita sedang berada di tempat
+                yang berbeda, menjalani hari masing-masing,
+                dengan kesibukan masing-masing.
+            </p>
+
+            <p>
+                Tapi ada sesuatu yang ingin aku
+                selalu ingatkan kepadamu.
+            </p>
+
+            <p style="
+                font-family:Georgia,serif;
+                font-size:25px;
+                color:#e8c0ca;
+            ">
+
+                Di dunia yang begitu luas ini,
+                aku bersyukur pernah menemukanmu.
+
+            </p>
+
+        </div>
+
+
+        <a
+            href="#final"
+            class="main-button"
+            onclick="startFinalManually();">
+
+            Ada satu hal terakhir... ❤️
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section id="final">
+
+    <div class="container">
+
+
+        <div
+            class="final-intro"
+            id="finalIntro">
+
+            <div class="small-title">
+                Untuk Retno Dwi Putri
+            </div>
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line1">
+
+            Aku tidak tahu seperti apa
+            perjalanan kita nanti.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line2">
+
+            Aku juga tidak tahu
+            apa yang akan terjadi
+            di hari-hari yang akan datang.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line3">
+
+            Tetapi ada satu hal
+            yang aku tahu.
+
+        </div>
+
+
+        <div
+            class="final-heart"
+            id="finalHeart">
+
+            ❤️
+
+        </div>
+
+
+        <div
+            class="final-destination"
+            id="finalDestination">
+
+            TUJUANKU
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line4">
+
+            KAMU.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line5">
+
+            Retno, terima kasih sudah hadir
+            dalam hidupku.
+
+            <br><br>
+
+            Terima kasih untuk setiap cerita,
+            tawa, perhatian, dan semua hal kecil
+            yang mungkin tidak pernah kamu sadari
+            begitu berarti bagiku.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line6">
+
+            Aku mungkin tidak selalu sempurna.
+
+            <br><br>
+
+            Tetapi aku ingin terus belajar
+            menjadi seseorang yang pantas
+            berjalan bersamamu.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line7">
+
+            Dan kalau nanti perjalanan kita
+            masih panjang...
+
+            <br><br>
+
+            aku ingin kita menjalaninya
+            bersama.
+
+        </div>
+
+
+        <div
+            class="final-line"
+            id="line8">
+
+            Karena pada akhirnya,
+            bukan tentang seberapa banyak
+            arah yang bisa kita pilih.
+
+            <br><br>
+
+            Tetapi tentang ke mana hati
+            kita ingin pulang.
+
+        </div>
+
+
+        <div
+            class="final-name"
+            id="finalName">
+
+            Aku sayang kamu, Retno. ❤️
+
+            <br><br>
+
+            — Dimas
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     EFFECTS
+===================================================== -->
+
+<div
+    class="petals"
+    id="petals">
+</div>
+
+
+<div
+    class="floating-hearts"
+    id="floatingHearts">
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+const opening =
+    document.getElementById("opening");
+
+const mainContent =
+    document.getElementById("mainContent");
+
+const music =
+    document.getElementById("music");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+let finalStarted = false;
+
+
+/* =========================================================
+   OPEN LETTER
+========================================================= */
+
+function openLetter() {
+
+    opening.classList.add("hidden");
+    mainContent.classList.add("visible");
+
+    /*
+       Musik dipicu langsung dari klik tombol "Buka Surat".
+       Nama file dibuat tanpa spasi agar URL GitHub Pages
+       lebih aman.
+    */
+    try {
+
+        music.pause();
+        music.currentTime = 0;
+        music.load();
+
+        const promise = music.play();
+
+        if (promise !== undefined) {
+
+            promise.then(function() {
+
+                musicButton.innerHTML = "🔊";
+
+            }).catch(function(error) {
+
+                console.log("Musik belum dapat diputar:", error);
+                musicButton.innerHTML = "▶️";
+
+            });
+
+        }
+
+    } catch (error) {
+
+        console.log("Audio error:", error);
+        musicButton.innerHTML = "▶️";
+
+    }
+
+    setTimeout(function() {
+
+        document
+            .getElementById("letter")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }, 900);
+
+}
+
+
+/* =========================================================
+   MUSIC
+========================================================= */
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        try {
+
+            music.load();
+
+            const promise = music.play();
+
+            if (promise !== undefined) {
+
+                promise.then(function() {
+
+                    musicButton.innerHTML = "🔊";
+
+                }).catch(function(error) {
+
+                    console.log("Musik belum dapat diputar:", error);
+                    musicButton.innerHTML = "▶️";
+
+                });
+
+            }
+
+        } catch (error) {
+
+            console.log("Audio error:", error);
+            musicButton.innerHTML = "▶️";
+
+        }
+
+    }
+
+    else {
+
+        music.pause();
+        musicButton.innerHTML = "♫";
+
+    }
+
+}
+
+
+/* =========================================================
+   SECRET MESSAGE
+========================================================= */
+
+function openSecret() {
+
+    const box =
+        document.getElementById("secretBox");
+
+    const message =
+        document.getElementById("secretMessage");
+
+    const button =
+        document.getElementById("secretButton");
+
+    const lock =
+        document.getElementById("lock");
+
+
+    box.classList.add("opened");
+
+    message.classList.add("open");
+
+    lock.innerHTML = "💌";
+
+    button.innerHTML =
+        "Pesan sudah terbuka ❤️";
+
+    button.disabled = true;
+
+    button.style.opacity = ".6";
+
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const reveals =
+    document.querySelectorAll(".reveal");
+
+
+const revealObserver =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target
+                            .classList
+                            .add("visible");
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold: 0.10
+        }
+
+    );
+
+
+reveals.forEach(
+    function(element) {
+
+        revealObserver.observe(element);
+
+    }
+);
+
+
+/* =========================================================
+   SHOW FINAL ELEMENT
+========================================================= */
+
+function showElement(id) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+
+        return;
+
+    }
+
+
+    element.classList.add("show");
+
+}
+
+
+/* =========================================================
+   FINAL ANIMATION
+========================================================= */
+
+function startFinalManually() {
+
+
+    /* Mencegah animasi berjalan dua kali */
+
+    if (finalStarted) {
+
+        return;
+
+    }
+
+
+    finalStarted = true;
+
+
+    /*
+        Tunggu sebentar agar perpindahan
+        ke halaman final terasa halus.
+    */
+
+    setTimeout(
+        function() {
+
+            startFinalAnimation();
+
+        },
+        700
+    );
+
+}
+
+
+/* =========================================================
+   FINAL TIMELINE
+========================================================= */
+
+function startFinalAnimation() {
+
+
+    /*
+       0.5 detik
+       Untuk Retno Dwi Putri
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("finalIntro");
+
+        },
+        500
+    );
+
+
+    /*
+       2.5 detik
+       Kalimat pertama
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line1");
+
+        },
+        2500
+    );
+
+
+    /*
+       5.5 detik
+       Kalimat kedua
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line2");
+
+        },
+        5500
+    );
+
+
+    /*
+       8.5 detik
+       Kalimat ketiga
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line3");
+
+        },
+        8500
+    );
+
+
+    /*
+       11 detik
+       Hati
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("finalHeart");
+
+        },
+        11000
+    );
+
+
+    /*
+       13 detik
+       TUJUANKU
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("finalDestination");
+
+            createPetals();
+
+        },
+        13000
+    );
+
+
+    /*
+       16 detik
+       KAMU
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line4");
+
+        },
+        16000
+    );
+
+
+    /*
+       19 detik
+       Pesan berikutnya
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line5");
+
+        },
+        19000
+    );
+
+
+    /*
+       24 detik
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line6");
+
+        },
+        24000
+    );
+
+
+    /*
+       29 detik
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line7");
+
+        },
+        29000
+    );
+
+
+    /*
+       34 detik
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("line8");
+
+        },
+        34000
+    );
+
+
+    /*
+       40 detik
+       Pesan terakhir
+    */
+
+    setTimeout(
+        function() {
+
+            showElement("finalName");
+
+            createHearts();
+
+        },
+        40000
+    );
+
+}
+
+
+/* =========================================================
+   PETALS
+========================================================= */
+
+function createPetals() {
+
+    const container =
+        document.getElementById("petals");
+
+
+    for (
+        let i = 0;
+        i < 55;
+        i++
+    ) {
+
+        const petal =
+            document.createElement("div");
+
+
+        petal.className =
+            "petal";
+
+
+        petal.style.left =
+            Math.random() * 100 + "%";
+
+
+        petal.style.animationDuration =
+            (5 + Math.random() * 6) + "s";
+
+
+        petal.style.animationDelay =
+            Math.random() * 3 + "s";
+
+
+        petal.style.transform =
+            "rotate(" +
+            Math.random() * 360 +
+            "deg)";
+
+
+        container.appendChild(petal);
+
+
+        setTimeout(
+            function() {
+
+                petal.remove();
+
+            },
+            13000
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+function createHearts() {
+
+    const container =
+        document.getElementById(
+            "floatingHearts"
+        );
+
+
+    for (
+        let i = 0;
+        i < 35;
+        i++
+    ) {
+
+        const heart =
+            document.createElement("div");
+
+
+        heart.className =
+            "floating-heart";
+
+
+        heart.innerHTML =
+            Math.random() > .5
+            ? "❤️"
+            : "♡";
+
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+
+        heart.style.animationDelay =
+            Math.random() * 4 + "s";
+
+
+        container.appendChild(heart);
+
+
+        setTimeout(
+            function() {
+
+                heart.remove();
+
+            },
+            12000
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
